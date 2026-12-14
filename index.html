@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Frontend Mentor | E-ticarət Məhsul Səhifəsi</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .muellif { font-size: 0.6875rem; text-align: center; margin-top: 3rem; padding-bottom: 1.5rem; }
+    .muellif a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+  <!-- Yuxarı Naviqasiya Menyusu -->
+  <header class="ust-menu">
+    <div class="sol-menu">
+      <div class="loqo">
+        <img src="./images/logo.svg" alt="sneakers">
+      </div>
+      <nav class="naviqasiya">
+        <ul>
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#" class="aktiv">Women</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="istifadeci-emeliyyatlari">
+      <button type="button" class="sebet-duyme" id="sebet-ac-btn" aria-label="Səbəti aç">
+        <span class="sebet-sayi" id="sebet-sayi">0</span>
+       <img src="./images/icon-cart.svg" alt="Səbət">
+      </button>
+
+      <img src="./images/image-avatar.png" alt="İstifadəçi profili" class="profil-sekli">
+
+      <!-- Səbət Açılan Pəncərəsi (Popover) -->
+      <div class="sebet-penceresi" id="sebet-penceresi">
+        <div class="sebet-basliq">
+          <span>Cart</span>
+        </div>
+        <div class="sebet-mezmun" id="sebet-mezmun">
+          <p class="bos-sebet-metn">Your cart is empty.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Əsas Məhsul Hissəsi -->
+  <main class="esas-bolme">
+    <!-- Sol tərəf: Şəkil qalereyası -->
+    <section class="qalereya">
+      <div class="esas-sekil">
+        <img src="./images/image-product-1.jpg" alt="Payız Məhdud Sayda Kedlər" id="esas-sekil-img">
+      </div>
+
+      <div class="balaca-sekiller">
+        <img src="./images/image-product-1-thumbnail.jpg" alt="Thumbnail 1" data-index="0" class="aktiv-thumb">
+        <img src="./images/image-product-2-thumbnail.jpg" alt="Thumbnail 2" data-index="1">
+        <img src="./images/image-product-3-thumbnail.jpg" alt="Thumbnail 3" data-index="2">
+        <img src="./images/image-product-4-thumbnail.jpg" alt="Thumbnail 4" data-index="3">
+      </div>
+    </section>
+
+    <!-- Sağ tərəf: Məhsul məlumatları və səbət -->
+    <section class="mehsul-melumat">
+      <span class="sirket-adi">Sneaker Company</span>
+      <h1>Fall Limited Edition Sneakers</h1>
+      <p class="tesvir">
+        These low-profile sneakers are your perfect casual wear companion. Featuring a
+        durable rubber outer sole, they’ll withstand everything the weather can offer.
+      </p>
+
+      <div class="qiymet-hissesi">
+        <div class="cari-qiymet">
+          <span class="qiymet">$125.00</span>
+          <span class="endirim">50%</span>
+        </div>
+        <span class="kohne-qiymet">$250.00</span>
+      </div>
+
+      <div class="sebet-idareetme">
+        <div class="miqdar-secici">
+          <button type="button" id="azalt-btn" aria-label="Miqdarı azalt">
+            <img src="./images/icon-minus.svg" alt="-">
+          </button>
+          <span id="miqdar-deyeri">0</span>
+          <button type="button" id="artir-btn" aria-label="Miqdarı artır">
+            <img src="./images/icon-plus.svg" alt="+">
+          </button>
+        </div>
+
+        <button type="button" class="sebet-at-duyme" id="sebet-at-btn">
+          Add to cart
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal Pəncərəsi -->
+  <div class="lightbox-ortuk" id="lightbox-ortuk">
+    <div class="lightbox-qutu">
+      <button type="button" class="lightbox-bagla" id="lightbox-bagla" aria-label="Bağla">&times;</button>
+
+      <div class="lightbox-esas-sekil-bloku">
+        <button type="button" class="ox-duyme evvelki-ox" id="evvelki-sekil" aria-label="Əvvəlki şəkil">
+          <img src="./images/icon-previous.svg" alt="Əvvəlki">
+        </button>
+        <img src="./images/image-product-1.jpg" alt="Böyüdülmüş məhsul şəkli" id="lightbox-sekil">
+        <button type="button" class="ox-duyme novbeti-ox" id="novbeti-sekil" aria-label="Növbəti şəkil">
+          <img src="./images/icon-next.svg" alt="Növbəti">
+        </button>
+      </div>
+
+      <div class="lightbox-balaca-sekiller" id="lightbox-thumbs">
+        <img src="./images/image-product-1-thumbnail.jpg" alt="Modal Thumbnail 1" data-index="0" class="aktiv-thumb">
+        <img src="./images/image-product-2-thumbnail.jpg" alt="Modal Thumbnail 2" data-index="1">
+        <img src="./images/image-product-3-thumbnail.jpg" alt="Modal Thumbnail 3" data-index="2">
+        <img src="./images/image-product-4-thumbnail.jpg" alt="Modal Thumbnail 4" data-index="3">
+      </div>
+    </div>
+  </div>
+
+  <footer class="muellif">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

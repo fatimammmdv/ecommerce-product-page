@@ -1,0 +1,522 @@
+/* Ümumi tənzimləmələr */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Kumbh Sans', sans-serif;
+}
+
+body {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: hsl(219, 9%, 45%);
+  background-color: #ffffff;
+}
+
+/* Header və Naviqasiya */
+.ust-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid hsl(220, 14%, 90%);
+  min-height: 105px;
+  position: relative;
+}
+
+.sol-menu {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  height: 100%;
+}
+
+.loqo img {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.ust-menu .naviqasiya ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.ust-menu .naviqasiya ul li a {
+  position: relative;
+  text-decoration: none;
+  color: hsl(219, 9%, 45%);
+  padding: 2.3rem 0;
+  display: inline-block;
+  transition: color 0.25s;
+}
+
+.ust-menu .naviqasiya ul li a:hover,
+.ust-menu .naviqasiya ul li a.aktiv {
+  color: hsl(220, 13%, 13%);
+}
+
+.ust-menu .naviqasiya ul li a.aktiv::after,
+.ust-menu .naviqasiya ul li a:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background-color: hsl(26, 100%, 55%);
+}
+
+/* Sağ tərəf: Səbət və Profil */
+.istifadeci-emeliyyatlari {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.sebet-duyme {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+}
+
+.sebet-ikon-metn {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: hsl(220, 13%, 13%);
+}
+
+.sebet-sayi {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  background-color: hsl(26, 100%, 55%);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  display: none;
+}
+
+.sebet-sayi.gorunen {
+  display: inline-block;
+}
+
+.profil-sekli {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+  object-fit: cover;
+}
+
+.profil-sekli:hover {
+  border-color: hsl(26, 100%, 55%);
+}
+
+/* Cart Açılan Pəncərəsi */
+.sebet-penceresi {
+  display: none;
+  position: absolute;
+  top: 68px;
+  right: -10px;
+  width: 360px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.18);
+  z-index: 50;
+}
+
+.sebet-penceresi.aciq {
+  display: block;
+}
+
+.sebet-basliq {
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid hsl(220, 14%, 90%);
+  font-weight: 700;
+  color: hsl(220, 13%, 13%);
+}
+
+.sebet-mezmun {
+  min-height: 185px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bos-sebet-metn {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: hsl(219, 9%, 45%);
+}
+
+.sebet-mehsul-setri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1.4rem;
+}
+
+.sebet-mehsul-sekli {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.sebet-mehsul-detal {
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.sebet-mehsul-adi {
+  display: block;
+  color: hsl(219, 9%, 45%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.sebet-yekun-qiymet {
+  font-weight: 700;
+  color: hsl(220, 13%, 13%);
+  margin-left: 4px;
+}
+
+.sil-duyme {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.sil-duyme img {
+  width: 14px;
+  height: 16px;
+  display: block;
+}
+
+.checkout-duyme {
+  width: 100%;
+  background-color: hsl(26, 100%, 55%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.95rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.checkout-duyme:hover {
+  background-color: hsl(26, 100%, 65%);
+}
+
+/* Əsas Məhsul Bölməsi */
+.esas-bolme {
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+  margin-top: 4.5rem;
+}
+
+/* Şəkil Qalereyası */
+.qalereya {
+  flex: 1;
+}
+
+.esas-sekil img {
+  width: 100%;
+  border-radius: 15px;
+  cursor: pointer;
+  display: block;
+}
+
+.balaca-sekiller {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.8rem;
+}
+
+.balaca-sekiller img {
+  width: 22%;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+
+.balaca-sekiller img:hover {
+  opacity: 0.65;
+}
+
+.balaca-sekiller img.aktiv-thumb {
+  opacity: 0.45;
+  border-color: hsl(26, 100%, 55%);
+}
+
+/* Məhsul Məlumatları */
+.mehsul-melumat {
+  flex: 1;
+}
+
+.sirket-adi {
+  color: hsl(26, 100%, 55%);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+}
+
+.mehsul-melumat h1 {
+  font-size: 2.65rem;
+  line-height: 1.12;
+  color: hsl(220, 13%, 13%);
+  margin: 0.9rem 0 1.8rem 0;
+}
+
+.tesvir {
+  line-height: 1.65;
+  margin-bottom: 1.6rem;
+}
+
+/* Qiymət Hissəsi */
+.qiymet-hissesi {
+  margin-bottom: 2rem;
+}
+
+.cari-qiymet {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.qiymet {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: hsl(220, 13%, 13%);
+}
+
+.endirim {
+  background-color: hsl(220, 13%, 13%);
+  color: #ffffff;
+  padding: 3px 9px;
+  font-weight: 700;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.kohne-qiymet {
+  text-decoration: line-through;
+  color: hsl(220, 14%, 65%);
+  font-weight: 700;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Səbət Düymələri */
+.sebet-idareetme {
+  display: flex;
+  gap: 1rem;
+}
+
+.miqdar-secici {
+  background-color: hsl(223, 64%, 98%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  width: 155px;
+  font-weight: 700;
+  color: hsl(220, 13%, 13%);
+}
+
+.miqdar-secici button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.miqdar-secici button img {
+  display: block;
+}
+
+.sebet-at-duyme {
+  background-color: hsl(26, 100%, 55%);
+  color: #ffffff;
+  border: none;
+  flex: 1;
+  padding: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -6px hsl(25, 100%, 75%);
+  transition: background-color 0.25s;
+}
+
+.sebet-at-duyme:hover {
+  background-color: hsl(26, 100%, 65%);
+}
+
+/* Lightbox Modal */
+.lightbox-ortuk {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.78);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox-ortuk.aciq {
+  display: flex;
+}
+
+.lightbox-qutu {
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lightbox-bagla {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: hsl(26, 100%, 55%);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-bagla:hover {
+  color: hsl(26, 100%, 65%);
+}
+
+.lightbox-esas-sekil-bloku {
+  position: relative;
+  width: 100%;
+}
+
+.lightbox-esas-sekil-bloku > img {
+  width: 100%;
+  border-radius: 15px;
+  display: block;
+}
+
+.ox-duyme {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-duyme img {
+  display: block;
+  width: 10px;
+  height: auto;
+}
+
+.evvelki-ox {
+  left: -23px;
+}
+
+.novbeti-ox {
+  right: -23px;
+}
+
+.lightbox-balaca-sekiller {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 85%;
+}
+
+.lightbox-balaca-sekiller img {
+  width: 22%;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background-color: #ffffff;
+}
+
+.lightbox-balaca-sekiller img.aktiv-thumb {
+  opacity: 0.65;
+  border-color: hsl(26, 100%, 55%);
+}
+
+/* Adaptivlik */
+@media (max-width: 900px) {
+  .esas-bolme {
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .mehsul-melumat h1 {
+    font-size: 2rem;
+  }
+
+  .evvelki-ox {
+    left: 10px;
+  }
+
+  .novbeti-ox {
+    right: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ust-menu .naviqasiya {
+    display: none;
+  }
+
+  .sebet-idareetme {
+    flex-direction: column;
+  }
+
+  .miqdar-secici {
+    width: 100%;
+  }
+
+  .sebet-penceresi {
+    width: 310px;
+    right: 0;
+  }
+}
